@@ -1,0 +1,46 @@
+package br.com.jean.vmodos.Commands;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.server.v1_7_R4.EntityPlayer;
+import net.minecraft.server.v1_7_R4.NBTTagCompound;
+import org.bukkit.craftbukkit.v1_7_R4.entity.CraftPlayer;
+import org.bukkit.entity.Player;
+
+public class NBTUtils {
+
+    public void setStringNBT(Player p, String nbtKey, String value) {
+        // Converte Player Bukkit para EntityPlayer do Minecraft
+        EntityPlayer entityPlayer = ((CraftPlayer) p).getHandle();
+
+        // Lê os dados NBT existentes
+        NBTTagCompound playerData = new NBTTagCompound();
+        entityPlayer.e(playerData);
+
+        // Acessa ou cria o ForgeData
+        NBTTagCompound forgeData;
+        if (playerData.hasKey("ForgeData")) {
+            forgeData = playerData.getCompound("ForgeData");
+        } else {
+            forgeData = new NBTTagCompound();
+        }
+
+        // Acessa ou cria o PlayerPersisted
+        NBTTagCompound playerPersisted;
+        if (forgeData.hasKey("PlayerPersisted")) {
+            playerPersisted = forgeData.getCompound("PlayerPersisted");
+        } else {
+            playerPersisted = new NBTTagCompound();
+        }
+
+        // Define o valor desejado
+        playerPersisted.setString(nbtKey, value);
+
+        // Atualiza ForgeData e playerData
+        forgeData.set("PlayerPersisted", playerPersisted);
+        playerData.set("ForgeData", forgeData);
+
+        // Escreve de volta no player
+        entityPlayer.f(playerData);
+    }
+}

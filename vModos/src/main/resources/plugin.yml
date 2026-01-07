@@ -1,0 +1,7 @@
+name: vModos
+version: 1.0
+main: br.com.jean.vmodos.Main
+commands:
+  modos:
+  status:
+  vmodos:
